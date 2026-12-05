@@ -49,7 +49,7 @@
     .accent-line{position:relative;color:#1a6fd0;width: 80%}
     .hero-underline{position:absolute;bottom:0;left:3px;width:98%;height:10px;fill:none;stroke:#7fb4ee;stroke-width:2}
     .hero-description{color:#010a15;font-size:18px;line-height:1.5;margin-top:10px;margin-bottom: 15px;max-width:551px}
-    .hero-actions{display:flex;align-items:center;gap:27px;margin-top:2 8px;flex-wrap:wrap}
+    .hero-actions{display:flex;align-items:center;gap:27px;flex-wrap:wrap}
     .play-icon{display:grid;place-content:center;width:23px;height:23px;border:1px solid #9bbbe0;border-radius:50%;font-size:12px;padding-left:2px}
     .hero-reassurance{display:flex;gap:23px;margin-top:24px;font-weight:bold;color:#f30404;font-size:12px;flex-wrap:wrap;}
     .hero-reassurance>span{display:flex;align-items:center;gap:5px}.hero-reassurance .icon{width:13px;height:13px;}
@@ -58,7 +58,7 @@
     .orbit{position:absolute;border:1px solid #a9cdf360;border-radius:50%;z-index:-1}
     .orbit-one{width:420px;height:420px;top:67px;left:65px;}
     .orbit-two{width:500px;height:500px;top:24px;left:25px}
-    .stage-caption{position:absolute;right:25px;top:-30px;font-size:10px;display:flex;align-items:center;gap:42px;font-weight:bold}
+
     .floating-source{position:absolute;display:flex;align-items:center;gap:20px;padding:10px 13px;background:#ffffffeb;border:5px solid #d6e4f4;border-radius:10px;z-index:3;font-size:10px;font-weight:650}
     .floating-source small{display:block;font-family:var(--mono);letter-spacing:.8px;margin-top:5px}
     .source-one{top:5px;left:20px;transform:rotate(-5deg)}.source-two{top:45px;right:10px;transform:rotate(5deg)}
@@ -112,9 +112,7 @@
     
     .feature-footer{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:31px;padding-top:24px;font-size:10px;color:#8e899b}
     .feature-footer span{display:flex;gap:8px;align-items:center}
-    
-    
-    .card-tag{display:inline-block;border-top:1px solid #d6e4f4;margin-top:20px;padding-top:17px;width:100%;color:#4f7fb5;font-size:8px}
+
 .section-label,
 .chapter,
 .principle-number,
@@ -148,7 +146,7 @@
     .pipeline-content{padding-top:28px}
     .pipeline-step{font:9px var(--mono);color:#fefeff;margin-bottom:14px;font-size: 20px;}
     .pipeline-content h3{font-size:25px;max-width:350px;font-weight:550;color: #fdfdfe;}
-    .pipeline-content p{margin-top:12px;max-width:375px;line-height:1.9;color:#fcfafa;font-size:15px;font-style: light; }
+    .pipeline-content p{margin-top:12px;max-width:375px;line-height:1.9;color:#fcfafa;font-size:15px; }
     .pipeline-diagram{display:flex;align-items:center;gap:12px;justify-content:center;padding:28px 0;flex-wrap:wrap}
     .pipeline-block{border:1px solid var(--line);border-radius:7px;min-width:95px;min-height:73px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:8px;background:#fff}
     
@@ -195,7 +193,7 @@
 .browser-preview video {
     display: block;
     /* Keep your exact video sizing constraints */
-    min-width: -135%;
+
     height: 350px;
     margin-left: 10px;
     object-fit: contain;
@@ -619,15 +617,7 @@
     
     .display-heading,.section h2,.section-head h2{color:var(--ink)}
     .section-head h2 span,.muted-heading{color:#3f06e7}
-    /* .feature-card {
-  background: linear-gradient(135deg, rgb(16, 24, 39) 0%, rgb(9, 14, 26) 100%);
-  border-radius: 18px;
-  border: 1px solid rgba(56, 189, 248, 0.25); /* Soft glowing cyan border */
-  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.8), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-} */
+  
 
     /* .feature-card:hover,.benefit-card:hover{transform:none;box-shadow:0 8px 22px #04428f14;border-color:#8dbbec} */
     .price-card:hover{transform:none;box-shadow:0 8px 22px #04428f14}
@@ -2590,7 +2580,7 @@ img{max-width:100%}
   .hero-actions .button{flex:1 1 100%}
   .hero-reassurance{gap:8px 16px;font-size:13px}
   .hero-stage{height:auto;min-height:0;display:flex;flex-direction:column;gap:12px;padding-top:6px}
-  .stage-caption{position:static;order:-1;padding-right:64px;gap:12px}
+
   .hero-stage::after{right:4px;top:-6px;width:52px;height:66px}
   .floating-source{position:relative;top:auto;left:auto;right:auto;max-width:100%}
   .source-one{align-self:flex-start}
@@ -2694,7 +2684,7 @@ img{max-width:100%}
 }
 @media (max-width:900px){
   .hero-stage{height:auto;max-width:620px;display:flex;flex-direction:row;flex-wrap:wrap;align-content:flex-start;gap:10px;padding-top:0}
-  .stage-caption{position:static;order:-1;flex:1 1 100%;padding-right:70px}
+
   .hero-stage::after{top:-8px;right:6px;width:56px;height:70px}
   .floating-source{position:relative;top:auto;left:auto;right:auto;flex:1 1 calc(50% - 5px);min-width:0;gap:10px;padding:7px 10px;border-width:3px}
   .source-one{align-self:stretch}.source-two{align-self:stretch}
@@ -3928,4 +3918,170 @@ img{max-width:100%}
     50% {
         background-position: 100% center;
     }
+}
+
+/* Responsive layout completion: retain existing visual styling. */
+.hero > *, .feature-grid > *, .pricing-grid > *, .developer-section > *,
+.workspace-content > *, .faq-section > *, .lead-cta-container > * { min-width: 0; }
+.Blue-bar3 { width: 100%; max-width: 100%; margin-inline: 0; }
+.Blue-bar1, .blue-bar2, .Blue-bar3 { position: relative; }
+.Blue-bar1 .marquee-pause1, .blue-bar2 .marquee-pause2, .Blue-bar3 .marquee-pause3 {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  z-index: 2; flex-shrink: 0;
+}
+.integration-panel, .integration-tabs, .browser-preview { min-width: 0; max-width: 100%; }
+.integration-panel pre { max-width: 100%; overflow-x: auto; }
+.browser-preview { display: block; width: 100%; }
+.browser-preview video { width: 100%; max-width: 100%; height: auto; margin: 0; aspect-ratio: auto 16/9; }
+.closing-content { min-width: 0; max-width: 100%; }
+.closing-content h2 { overflow-wrap: anywhere; }
+.closing-content .closing-brand-text { max-width: 100%; }
+.comparison-wrapper { max-width: 100%; overflow-x: auto; }
+@media (max-width: 1100px) {
+  .closing-content .closing-brand-text { font-size: clamp(38px, 7vw, 76px) !important; }
+  .closing-content h2 { font-size: clamp(28px, 5vw, 54px) !important; }
+  .closing-content .closing-highlight-text1 { font-size: clamp(20px, 3.7vw, 40px) !important; white-space: normal; }
+  .rag-knowledge-section { width: calc(100% - 40px); }
+  .desktop-nav { display: none; }
+  .menu-toggle { display: flex; }
+  .mobile-menu:not([hidden]) { display: block !important; }
+  .mobile-menu[hidden] { display: none !important; }
+}
+@media (max-width: 900px) {
+  .hero, .developer-section, .faq-section { grid-template-columns: minmax(0, 1fr); }
+  .hero-stage { min-width: 0; }
+  .rag-knowledge-section { grid-template-columns: minmax(0, 1fr); }
+  .pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pricing-grid .price-card:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 650px) {
+  .feature-grid, .pricing-grid { grid-template-columns: minmax(0, 1fr); }
+  .pricing-grid .price-card:last-child { grid-column: auto; }
+  .hero-stage { zoom: 1; }
+  .hero { min-height: 0; }
+  .hero h1 { font-size: clamp(28px, 8.4vw, 42px); }
+  .hero-description { font-size: 15px; }
+  .hero-actions .button, .hero-actions .text-link { min-height: 44px; }
+  .hero-stage .floating-source { overflow-wrap: anywhere; }
+  .integration-panel { border-width: 8px; border-radius: 24px; }
+  .integration-tabs button { font-size: 16px; gap: 8px; }
+  .integration-code-header { flex-wrap: wrap; gap: 8px; }
+  .closing-card { min-height: 0 !important; border-radius: 24px !important; }
+  .closing-content .closing-brand-text { font-size: clamp(30px, 9vw, 48px) !important; letter-spacing: -1px !important; }
+  .closing-content h2 { font-size: clamp(24px, 7vw, 40px) !important; letter-spacing: -.8px !important; }
+  .closing-content .closing-highlight-text1 { font-size: clamp(16px, 5vw, 26px) !important; max-width: 100%; }
+  .closing-content .closing-highlight-text { letter-spacing: -.5px !important; }
+  .rag-knowledge-section { width: calc(100% - 32px); }
+  .lead-sheet-panel { max-height: 100dvh; overflow-y: auto; }
+  .lead-cta-form-card, .lead-cta-field input, .lead-cta-field textarea { min-width: 0; max-width: 100%; }
+  .site-footer .foot-col { overflow-wrap: anywhere; }
+}
+@media (max-width: 360px) {
+  .nav-shell .brand { min-width: 0; }
+  .nav-actions { flex-shrink: 0; }
+  .hero-stage .floating-source { flex-basis: 100%; }
+  .feature-grid { padding-inline: 0; }
+  .lead-cta-container { padding-inline: 12px; }
+}
+
+/* Approved mobile-only refinements: hero, Why RenAI, Knowledge Studio, pricing. */
+@media (max-width: 650px) {
+  .hero { gap: 8px; padding-block: 10px; align-content: center; }
+  .hero h1 { font-size: clamp(25px, 7.5vw, 36px); }
+  .hero .line-mask { padding-bottom: 4px; margin-top: -2px; }
+  .hero .accent-line { width: auto; }
+  .hero-eyebrow { margin-bottom: 6px; font-size: 8px; }
+  .hero-description { font-size: 13px; line-height: 1.35; margin: 4px 0 8px; }
+  .hero-actions { gap: 6px; flex-wrap: nowrap; }
+  .hero-actions .button, .hero-actions .text-link { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 6px; font-size: 11px; gap: 5px; justify-content: center; white-space: normal; }
+  .hero-actions .play-icon { flex-shrink: 0; width: 24px; height: 24px; }
+  .hero-reassurance { margin-top: 5px; font-size: 10px; gap: 2px 10px; }
+  .hero-stage { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; padding: 0; zoom: 1; }
+  .hero-stage .floating-source { min-width: 0; padding: 3px 5px; gap: 4px; border-width: 2px; transform: none; font-size: 9px; }
+  .floating-source small { font-size: 7px; margin-top: 1px; }
+  .floating-source .file-icon, .floating-source .web-icon { width: 20px; height: 22px; flex-shrink: 0; }
+  .floating-source .mini-check { flex-shrink: 0; }
+  .hero-stage::after { width: 36px; height: 45px; top: -5px; left: auto; right: 0; }
+  .hero-stage .product-window { grid-column: 1 / -1; transform: none; }
+  .product-window .window-bar { height: 14px; }
+  .product-window .chat-header { padding: 5px 10px; gap: 6px; }
+  .product-window .chat-logo { width: 26px; height: 26px; }
+  .product-window .chat-header > div > span { margin-top: 2px; }
+  .product-window .chat-conversation { padding: 6px 10px 3px; }
+  .product-window .customer-message { font-size: 11px; padding: 6px 8px; }
+  .product-window .answer-bubble { font-size: 11px; line-height: 1.4; padding: 6px 8px; }
+  .product-window .answer-label { margin-bottom: 3px; }
+  .product-window .chat-input-preview { width: calc(100% - 20px); margin: 3px 10px 4px; padding: 5px 8px; }
+  .product-window .chat-powered { padding: 0 10px 5px; }
+  /* Native touch scrolling keeps every card and its existing actions accessible. */
+  #features .feature-grid, #pricing .pricing-grid {
+    display: grid; grid-template-columns: none; grid-auto-flow: column;
+    grid-auto-columns: 85%; gap: 12px; align-items: stretch;
+    overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+    scroll-padding-inline: 8px; overscroll-behavior-inline: contain;
+    padding: 10px 8px 18px; max-width: 100%;
+  }
+  #features .feature-grid > *, #pricing .pricing-grid > * {
+    grid-column: auto; min-width: 0; scroll-snap-align: start;
+  }
+  #features .feature-grid .feature-visual, #features .feature-grid .benefit-visual { height: clamp(170px,50vw,230px); min-height: 0; }
+  #pricing .pricing-grid .price-card { min-height: 0; padding: 22px 16px; }
+  #how-it-works .section-head { gap: 12px; margin-bottom: 16px; }
+  #how-it-works .section-head h2 { margin-bottom: 12px !important; }
+  #how-it-works .renai-docs-card { padding: 14px; }
+  #how-it-works .workspace-topbar { padding: 9px 10px; gap: 6px; font-size: 10px; }
+  #how-it-works .pipeline-panel, #how-it-works .chat-panel { padding: 12px; min-width: 0; }
+  #how-it-works .pipeline-tabs { gap: 2px; }
+  #how-it-works .pipeline-tab { flex: 1 1 0; min-height: 44px; font-size: 11px; }
+  #how-it-works .pipeline-content { padding-top: 12px; touch-action: pan-y; }
+  #how-it-works .pipeline-step { font-size: 11px; margin-bottom: 6px; }
+  #how-it-works .pipeline-content h3 { font-size: 21px; }
+  #how-it-works .pipeline-content p { font-size: 13px; line-height: 1.5; margin-top: 7px; }
+  #how-it-works .pipeline-diagram { display: grid; grid-template-columns: minmax(0,1fr) 12px minmax(0,1fr) 12px minmax(0,1fr); gap: 3px; padding: 14px 0; }
+  #how-it-works .pipeline-diagram > .icon { transform: none; width: 12px; }
+  #how-it-works .pipeline-block { width: 100%; min-width: 0; height: 64px; min-height: 64px; gap: 4px; padding: 3px; }
+  #how-it-works .diagram-label { overflow-wrap: anywhere; font-size: 9px; }
+  #how-it-works .pipeline-note { padding-top: 8px; }
+  #how-it-works .chat-top { padding-bottom: 8px; flex-wrap: nowrap; }
+  #how-it-works .chat-log { flex: 0 0 auto; height: 175px; min-height: 0; max-height: 175px; padding: 8px 0; }
+  #how-it-works .sample-prompts { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 5px; margin-bottom: 6px; }
+  #how-it-works .sample-prompt { flex-shrink: 0; white-space: nowrap; }
+}
+@media (max-width: 650px) and (max-height: 650px) {
+  .hero h1 { font-size: 25px; }
+  .hero { gap: 5px; padding-block: 6px; }
+  .hero-description { font-size: 12px; }
+}
+
+/* Mobile-only autoplay controls for the existing Why RenAI and pricing rows. */
+.renai-carousel-controls { display: none; }
+@media (max-width: 650px) {
+  #features .feature-grid, #pricing .pricing-grid {
+    scrollbar-width: none;
+  }
+  #features .feature-grid::-webkit-scrollbar,
+  #pricing .pricing-grid::-webkit-scrollbar { display: none; }
+  .renai-carousel-controls {
+    display: flex; align-items: center; justify-content: center;
+    gap: 2px; margin: 0 auto 12px;
+  }
+  .renai-carousel-controls button {
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 0; background: transparent; color: #175da8;
+    min-width: 28px; min-height: 32px; padding: 4px; cursor: pointer;
+  }
+  .renai-carousel-dot::before {
+    content: ''; width: 7px; height: 7px; border-radius: 10px;
+    background: #9ab9da; transition: width .2s ease, background .2s ease;
+  }
+  .renai-carousel-dot[aria-current="true"]::before {
+    width: 22px; background: #175da8;
+  }
+  .renai-carousel-controls button:focus-visible {
+    outline: 2px solid #175da8; outline-offset: 1px; border-radius: 5px;
+  }
+  .renai-carousel-toggle svg { width: 15px; height: 15px; fill: currentColor; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .renai-carousel-dot::before { transition: none; }
 }

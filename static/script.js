@@ -107,13 +107,35 @@ document.addEventListener('DOMContentLoaded', function () {
 
       function restartTimer() {
         clearInterval(timer);
-        timer = setInterval(() => goTo((current + 1) % steps.length), AUTO_MS);
+        timer = setInterval(() => goTo((current + 1) % steps.length), window.matchMedia('(max-width: 650px)').matches ? 4000 : AUTO_MS);
       }
 
       /* A manual click still works; it shows that step and restarts the countdown. */
       tabs.forEach((tab, index) => {
         tab.addEventListener('click', () => { goTo(index); restartTimer(); });
       });
+
+      // Mobile swipe navigation; native vertical scrolling stays available.
+      const swipePanel = document.getElementById('pipeline-content');
+      let swipeStart = null;
+      if (swipePanel) {
+        swipePanel.addEventListener('touchstart', (event) => {
+          if (!window.matchMedia('(max-width: 650px)').matches || event.touches.length !== 1) return;
+          swipeStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+        }, { passive: true });
+        swipePanel.addEventListener('touchend', (event) => {
+          if (!swipeStart) return;
+          const touch = event.changedTouches[0];
+          const dx = touch.clientX - swipeStart.x;
+          const dy = touch.clientY - swipeStart.y;
+          swipeStart = null;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+            goTo((current + (dx < 0 ? 1 : steps.length - 1)) % steps.length);
+            restartTimer();
+          }
+        }, { passive: true });
+        swipePanel.addEventListener('touchcancel', () => { swipeStart = null; }, { passive: true });
+      }
 
       /* Keep the panel the same size on every step: measure the tallest of the 3 steps once
          (and again on resize / font load) and reserve that height, so nothing jumps when the step changes. */
@@ -130,7 +152,7 @@ document.addEventListener('DOMContentLoaded', function () {
       lockSize();
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(lockSize);
       let lockTimer;
-      window.addEventListener('resize', () => { clearTimeout(lockTimer); lockTimer = setTimeout(lockSize, 150); });
+      window.addEventListener('resize', () => { clearTimeout(lockTimer); lockTimer = setTimeout(() => { lockSize(); restartTimer(); }, 150); });
 
       restartTimer();
     }
@@ -203,7 +225,7 @@ document.addEventListener('DOMContentLoaded', function () {
   })();
 
   /* Purchase ChatBot CTA sheet: opens only from [data-purchase] buttons, sends name, contact number and
-     description to send-enquiry.php, then closes and leaves the visitor exactly where they clicked. */
+     description to Web3Forms (emailed to you), then closes and leaves the visitor exactly where they clicked. */
   (function () {
     const sheet = document.getElementById('leadSheet');
     const form = document.getElementById('leadCtaForm');
@@ -211,6 +233,8 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!sheet || !form || !status) return;
     const planField = document.getElementById('leadPlanField');
     const planInput = document.getElementById('leadPlan');
+    const subjectInput = document.getElementById('leadSubject');
+    const sourceInput = document.getElementById('leadSource');
     let trigger = null;
     let closeTimer = null;
 
@@ -224,13 +248,19 @@ document.addEventListener('DOMContentLoaded', function () {
         planInput.disabled = !plan;
         planField.hidden = !plan;
       }
+      /* Tell the email which CTA was clicked (shows in the subject line and body). */
+      const ctaLabel = from ? (from.textContent || '').replace(/\s+/g, ' ').trim() : '';
+      if (sourceInput) sourceInput.value = ctaLabel;
+      if (subjectInput) subjectInput.value = plan
+        ? 'New enquiry - ' + plan + ' plan (RenAI website)'
+        : 'New enquiry - ' + (ctaLabel || 'Contact') + ' (RenAI website)';
       status.hidden = true;
       status.textContent = '';
       const gap = window.innerWidth - document.documentElement.clientWidth;
       document.body.style.paddingRight = gap > 0 ? gap + 'px' : '';
       document.body.style.overflow = 'hidden';
       sheet.hidden = false;
-      const first = form.querySelector('input');
+      const first = form.querySelector('input:not([type="hidden"]):not([type="checkbox"])');
       if (first) first.focus({ preventScroll: true });
     }
 
@@ -257,26 +287,27 @@ document.addEventListener('DOMContentLoaded', function () {
       if (button) button.disabled = true;
       let sent = false;
       try {
-        const response = await fetch('send-enquiry.php', {
+        const payload = Object.fromEntries(new FormData(form));
+        const response = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
-          body: new FormData(form),
-          headers: { 'Accept': 'application/json' }
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
         });
         let result;
         try { result = await response.json(); }
-        catch (_) { throw new Error('The server did not return a valid reply. The site must be opened through a PHP server (for example http://localhost:8000/final.html), not by double-clicking the HTML file.'); }
+        catch (_) { throw new Error('Unexpected reply from the mail service. Please try again.'); }
         if (!response.ok || !result.success) {
           throw new Error(result.message || 'Unable to send your details. Please try again.');
         }
         sent = true;
-        status.textContent = result.message || 'Your details were submitted successfully!';
+        status.textContent = 'Thank you! Your details were submitted successfully. Our team will contact you soon.';
         status.style.color = '#16803c';
         form.reset();
       } catch (error) {
-        /* "Failed to fetch" = the browser could not reach send-enquiry.php at all (offline, wrong address, or no PHP server). */
+        /* TypeError = the browser could not reach Web3Forms (offline / blocked). */
         const unreachable = error instanceof TypeError;
         status.textContent = unreachable
-          ? 'Could not reach the server. Check your internet connection. If you are testing locally, run the site with PHP (php -S localhost:8000) and open http://localhost:8000/final.html.'
+          ? 'Could not reach the mail service. Please check your internet connection and try again.'
           : (error.message || 'Unable to send your details. Please try again.');
         status.style.color = '#b42318';
       } finally {
@@ -443,6 +474,19 @@ document.addEventListener('DOMContentLoaded', function () {
         const minBox = padV + 300;                           // always keep at least one full pair readable
         boxHeight = Math.min(boxHeight, Math.max(room, minBox));
       }
+      if (window.matchMedia('(max-width: 650px)').matches) {
+        // Fit the animated conversation to the space left below the hero copy.
+        const hero = stage.closest('.hero');
+        const chrome = win.offsetHeight - box.offsetHeight;
+        const rowGap = parseFloat(getComputedStyle(stage).rowGap) || 0;
+        const sourceHeight = Math.max(...Array.from(stage.querySelectorAll('.floating-source'), el => el.offsetHeight));
+        const heroStyle = getComputedStyle(hero);
+        const bottomPadding = parseFloat(heroStyle.paddingBottom) || 0;
+        const stageTop = stage.getBoundingClientRect().top + window.scrollY;
+        const viewport = Math.min(window.innerHeight, document.documentElement.clientHeight);
+        const room = viewport - stageTop - sourceHeight - rowGap - chrome - bottomPadding - 4;
+        boxHeight = Math.max(82, Math.min(225, room));
+      }
       box.style.height = boxHeight + 'px';
       box.style.overflow = 'hidden';
       box.style.position = 'relative';
@@ -592,4 +636,143 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
+});
+/* Mobile carousels: retain the original cards, billing controls and actions. */
+document.addEventListener('DOMContentLoaded', () => {
+  const mobile = window.matchMedia('(max-width: 650px)');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const interval = 2000;
+
+  ['#features .feature-grid', '#pricing .pricing-grid'].forEach(selector => {
+    const row = document.querySelector(selector);
+    if (!row) return;
+    const cards = Array.from(row.children);
+    if (cards.length < 2) return;
+    const controls = document.createElement('div');
+    controls.className = 'renai-carousel-controls';
+    controls.setAttribute('role', 'group');
+    controls.setAttribute('aria-label', selector.includes('pricing') ? 'Pricing carousel controls' : 'Why RenAI carousel controls');
+    row.after(controls);
+
+    let timer, scrollTimer, animationTimer;
+    let visible = false, touching = false, mouseDown = false;
+    let paused = reduced.matches, moving = false, active = 0;
+    const dots = cards.map((card, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'renai-carousel-dot';
+      button.setAttribute('aria-label', `Show card ${index + 1} of ${cards.length}`);
+      button.addEventListener('click', () => { go(index); schedule(); });
+      controls.append(button);
+      return button;
+    });
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'renai-carousel-toggle';
+    controls.append(toggle);
+
+    function updateToggle() {
+      const label = paused ? 'Play automatic sliding' : 'Pause automatic sliding';
+      toggle.setAttribute('aria-label', label);
+      toggle.title = label;
+      toggle.innerHTML = paused
+        ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>'
+        : '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zm5 0h3v12H9z"/></svg>';
+    }
+    function position(index) {
+      const left = cards[index].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+      return Math.max(0, Math.min(left, row.scrollWidth - row.clientWidth));
+    }
+    function updateDots(index) {
+      active = index;
+      dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)));
+    }
+    function nearest() {
+      return cards.reduce((best, _, i) => Math.abs(position(i) - row.scrollLeft) < Math.abs(position(best) - row.scrollLeft) ? i : best, 0);
+    }
+    function blocked() {
+      const dialogOpen = ['leadSheet', 'studioSheet'].some(id => {
+        const sheet = document.getElementById(id);
+        return sheet && !sheet.hidden;
+      });
+      const focused = document.activeElement;
+      const keyboardFocus = row.contains(focused) && focused.matches(':focus-visible');
+      return !mobile.matches || !visible || document.hidden || paused || touching || mouseDown || dialogOpen || keyboardFocus;
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (blocked()) return;
+      timer = setTimeout(() => {
+        if (!blocked()) go((nearest() + 1) % cards.length);
+        schedule();
+      }, interval);
+    }
+    function stopMotion() {
+      if (!moving) return;
+      clearTimeout(animationTimer);
+      moving = false;
+      row.scrollTo({ left: row.scrollLeft, behavior: 'instant' });
+    }
+    function go(index) {
+      if (!mobile.matches) return;
+      clearTimeout(animationTimer);
+      moving = true;
+      row.scrollTo({ left: position(index), behavior: reduced.matches ? 'instant' : 'smooth' });
+      updateDots(index);
+      animationTimer = setTimeout(() => { moving = false; updateDots(nearest()); }, 750);
+    }
+    function begin() {
+      clearTimeout(timer);
+      stopMotion();
+    }
+    function end() { schedule(); }
+
+    toggle.addEventListener('click', () => {
+      paused = !paused;
+      if (paused) stopMotion();
+      updateToggle();
+      schedule();
+    });
+    row.addEventListener('touchstart', () => { touching = true; begin(); }, { passive: true });
+    const finishTouch = e => { if (!touching || e.touches.length) return; touching = false; end(); };
+    window.addEventListener('touchend', finishTouch, { passive: true });
+    window.addEventListener('touchcancel', finishTouch, { passive: true });
+    row.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'touch') { mouseDown = true; begin(); }
+    });
+    const finishPointer = () => { if (mouseDown) { mouseDown = false; end(); } };
+    window.addEventListener('pointerup', finishPointer);
+    window.addEventListener('pointercancel', finishPointer);
+    row.addEventListener('scroll', () => {
+      if (!mobile.matches) return;
+      clearTimeout(scrollTimer);
+      if (!moving) { clearTimeout(timer); updateDots(nearest()); }
+      scrollTimer = setTimeout(() => {
+        updateDots(nearest());
+        if (!moving) schedule();
+      }, 120);
+    }, { passive: true });
+    row.addEventListener('focusin', schedule);
+    row.addEventListener('focusout', () => setTimeout(schedule, 0));
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stopMotion(); schedule(); });
+    mobile.addEventListener('change', () => {
+      stopMotion();
+      if (!mobile.matches) row.scrollLeft = 0;
+      updateDots(nearest()); schedule();
+    });
+    reduced.addEventListener('change', () => { paused = reduced.matches; updateToggle(); if (paused) stopMotion(); schedule(); });
+    const observer = new IntersectionObserver(entries => {
+      visible = entries[0].isIntersecting && entries[0].intersectionRatio >= 0.2;
+      if (!visible) stopMotion();
+      schedule();
+    }, { threshold: [0, 0.2] });
+    observer.observe(row);
+    const dialogObserver = new MutationObserver(() => { if (blocked()) stopMotion(); schedule(); });
+    ['leadSheet', 'studioSheet'].forEach(id => {
+      const sheet = document.getElementById(id);
+      if (sheet) dialogObserver.observe(sheet, { attributes: true, attributeFilter: ['hidden'] });
+    });
+    updateDots(0);
+    updateToggle();
+  });
 });
